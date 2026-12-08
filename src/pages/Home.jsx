@@ -62,8 +62,8 @@ export default function Home() {
             className="home-cover-art"
             src={HOME.heroVideo}
             poster={HOME.heroPoster}
-            preload="metadata"
-            rootMargin="400px"
+            eager
+            preload="auto"
           />
           <nav className="home-cover-hotspots" aria-label="主导航">
             {COVER_LINKS.map((item) => {
@@ -133,7 +133,8 @@ export default function Home() {
           className="home-section-video-art"
           src={HOME.sectionVideo}
           poster={HOME.sectionPoster}
-          preload="metadata"
+          preload="auto"
+          rootMargin="320px"
         />
       </a>
 

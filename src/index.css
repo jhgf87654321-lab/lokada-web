@@ -679,6 +679,8 @@ p, li, .lead, .home-advantages-lead, .home-adv-card p, .lk-services-text {
   position: relative;
   display: block;
   width: 100%;
+  /* Reserve height before video metadata loads (mobile collapse fix) */
+  aspect-ratio: 16 / 9;
   background: #0a0a0a;
   overflow: clip;
   line-height: 0;
@@ -687,9 +689,12 @@ p, li, .lead, .home-advantages-lead, .home-adv-card p, .lk-services-text {
   cursor: pointer;
 }
 .home-section-video-art {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
+  object-fit: cover;
   background: #0a0a0a;
 }
 

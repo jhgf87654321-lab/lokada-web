@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * Defers network fetch until near viewport, shows poster immediately.
- * Helps mainland CN users who would otherwise wait on a 25–30MB Vercel download.
+ * Mobile-safe background video:
+ * - keeps layout height via CSS (caller) / poster
+ * - sets muted + playsInline before play() (required by iOS)
+ * - retries play on canplay / visibility / first tap
  */
 export default function LazyVideo({
   src,
@@ -11,13 +13,18 @@ export default function LazyVideo({
   autoPlay = true,
   muted = true,
   loop = true,
-  preload = 'metadata',
-  rootMargin = '200px',
+  preload = 'auto',
+  rootMargin = '240px',
+  eager = false,
 }) {
   const ref = useRef(null)
-  const [active, setActive] = useState(false)
+  const [active, setActive] = useState(Boolean(eager))
 
   useEffect(() => {
+    if (eager) {
+      setActive(true)
+      return undefined
+    }
     const el = ref.current
     if (!el || !src) return undefined
 
@@ -33,34 +40,73 @@ export default function LazyVideo({
           io.disconnect()
         }
       },
-      { rootMargin },
+      { rootMargin, threshold: 0.01 },
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [src, rootMargin])
+  }, [src, rootMargin, eager])
 
   useEffect(() => {
-    if (!active || !autoPlay) return
     const el = ref.current
-    if (!el) return
-    const play = () => {
-      el.play().catch(() => {})
+    if (!el || !active || !src) return undefined
+
+    el.muted = Boolean(muted)
+    el.defaultMuted = Boolean(muted)
+    el.playsInline = true
+    el.setAttribute('playsinline', '')
+    el.setAttribute('webkit-playsinline', '')
+    el.setAttribute('x5-playsinline', '')
+    el.setAttribute('x5-video-player-type', 'h5')
+    el.setAttribute('x5-video-player-fullscreen', 'false')
+
+    if (el.getAttribute('src') !== src) {
+      el.src = src
     }
-    if (el.readyState >= 2) play()
-    else el.addEventListener('loadeddata', play, { once: true })
-  }, [active, autoPlay])
+    el.load()
+
+    let cancelled = false
+    const tryPlay = () => {
+      if (cancelled || !autoPlay) return
+      el.muted = true
+      const p = el.play()
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          // Autoplay blocked: unlock on first user gesture / visibility
+        })
+      }
+    }
+
+    const onReady = () => tryPlay()
+    el.addEventListener('loadeddata', onReady)
+    el.addEventListener('canplay', onReady)
+    document.addEventListener('visibilitychange', tryPlay)
+    window.addEventListener('touchstart', tryPlay, { once: true, passive: true })
+    window.addEventListener('click', tryPlay, { once: true })
+
+    tryPlay()
+
+    return () => {
+      cancelled = true
+      el.removeEventListener('loadeddata', onReady)
+      el.removeEventListener('canplay', onReady)
+      document.removeEventListener('visibilitychange', tryPlay)
+      window.removeEventListener('touchstart', tryPlay)
+      window.removeEventListener('click', tryPlay)
+    }
+  }, [active, src, autoPlay, muted])
 
   return (
     <video
       ref={ref}
       className={className}
-      src={active ? src : undefined}
       poster={poster}
       muted={muted}
       loop={loop}
+      autoPlay={autoPlay && active}
       playsInline
       preload={active ? preload : 'none'}
       controls={false}
+      disablePictureInPicture
     />
   )
 }
