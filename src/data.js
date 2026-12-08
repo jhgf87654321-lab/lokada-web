@@ -17,9 +17,18 @@ export const NAV = [
 
 const CDN = 'https://cdn.yun.sooce.cn/6/60515'
 
+/**
+ * Optional China-friendly media origin (Aliyun OSS/CDN, Qiniu, etc.).
+ * Set in Vercel env: VITE_MEDIA_BASE=https://media.your-domain.com
+ * Leave empty to serve /media/* from the site origin (Vercel) — slow in CN.
+ */
+const MEDIA_BASE = String(import.meta.env.VITE_MEDIA_BASE || '').replace(/\/$/, '')
+const media = (path) => (MEDIA_BASE ? `${MEDIA_BASE}${path}` : path)
+
 export const HOME = {
   hero: '/covers/hero-cover.png',
-  heroVideo: '/media/hero.mp4',
+  heroVideo: media('/media/hero.mp4'),
+  heroPoster: '/covers/hero-cover.png',
   video: `${CDN}/mp4/17522116222475dd7ef15a8965fbab1d4aafe66f7c5a7.mp4`,
   cases: [
     `${CDN}/jpg/1772614777993fb050d6c9bcc97ed6836bb9ab9b3da7f.jpg`,
@@ -97,7 +106,8 @@ export const HOME = {
     image: '/media/visuals-section.png',
     cta: { label: 'view collection', to: '/workwear' },
   },
-  sectionVideo: '/media/section.mp4',
+  sectionVideo: media('/media/section.mp4'),
+  sectionPoster: '/media/visuals-section.png',
   casesTitle: '设计案例',
   casesGrid: '/media/cases-grid.jpg',
   servicesPanel: {

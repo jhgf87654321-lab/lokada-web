@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import LazyVideo from '../components/LazyVideo'
 import { HOME, SITE } from '../data'
 
 /**
@@ -57,14 +58,12 @@ export default function Home() {
     <div className="home">
       <section className="home-cover" aria-label={SITE.name}>
         <div className="home-cover-stage">
-          <video
+          <LazyVideo
             className="home-cover-art"
             src={HOME.heroVideo}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
+            poster={HOME.heroPoster}
+            preload="metadata"
+            rootMargin="400px"
           />
           <nav className="home-cover-hotspots" aria-label="主导航">
             {COVER_LINKS.map((item) => {
@@ -130,13 +129,10 @@ export default function Home() {
         rel="noreferrer"
         aria-label="AI 赋能视频，前往 nft01.tech"
       >
-        <video
+        <LazyVideo
           className="home-section-video-art"
           src={HOME.sectionVideo}
-          autoPlay
-          muted
-          loop
-          playsInline
+          poster={HOME.sectionPoster}
           preload="metadata"
         />
       </a>
