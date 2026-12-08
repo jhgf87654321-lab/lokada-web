@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- 启用极速模式(webkit) 911-->
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="referrer" content="no-referrer-when-downgrade">
+<meta name="keywords" content="关于我们">
+<meta name="description" content="关于我们">
+<title>关于我们</title>
+<link rel="shortcut icon" type="image/x-icon" href="https://lokada.xyz/img/upimages/favicon.ico" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name='apple-touch-fullscreen' content='yes' />
+<meta name="full-screen" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" id="headScreen" />
+<!-- SEO友好提示1 -->
+<meta name="applicable-device" content="pc,mobile">
+<!--[if lt IE 9]>
+<script type="text/javascript" src="https://lokada.xyz/js/comm/html5shiv.js"></script>
+<script type="text/javascript" src="https://lokada.xyz/js/comm/respond.min.js"></script>
+<![endif]-->
+<script type="text/javascript" src="https://lokada.xyz/js/comm/jquery.min.js"></script>
+<script type="text/javascript" src="https://lokada.xyz/js/comm/jquery.lazyload.min.js"></script>
+<script type="text/javascript" src="https://lokada.xyz/js/comm/jquery.nicescroll.min.js"></script>
+<script type="text/javascript" src="https://lokada.xyz/js/comm/ubox.js" charset="utf-8"></script>
+<script type="text/javascript" src="https://lokada.xyz/js/comm/wow.js" charset="utf-8"></script>
+    <script>
+        var js_comm_alert_okButton = '确认';
+        var js_comm_alert_cancelButton = '取消';
+        var js_comm_alert_login = '登录';
+        var js_comm_alert_goreturn = '返回';
+    </script>
+<script type="text/javascript" src="https://lokada.xyz/js/comm/alert.js" charset="utf-8"></script>
+<script type="text/javascript" src="https://lokada.xyz/js/0922187.js?1772775867" charset="utf-8"></script>
+<script type="text/javascript" src="https://lokada.xyz/js/comm/comm.js?11" charset="utf-8"></script>
+<link rel="stylesheet" type="text/css" href="https://lokada.xyz/css/comm/font/css/font-awesome.min.css">
+<link rel="stylesheet" type="text/css" href="https://lokada.xyz/css/comm/animate.min.css"/>
+<link rel="stylesheet" type="text/css" href="https://lokada.xyz/css/comm/box.css"/>
+<link rel="stylesheet" type="text/css" href="https://lokada.xyz/css/comm/alert.css"/>
+<link rel="stylesheet" type="text/css" href="https://lokada.xyz/css/comm/comm.css?1772775867"/>
+<link rel="stylesheet" type="text/css" href="https://lokada.xyz/css/0922187.css?1772775867"/>
+<link rel="stylesheet" type="text/css" href="https://lokada.xyz/css/comm/iconfont.css?1"/>
+<script>
+	var batchArr = [];
+	var checkLoad = 0;//判断是否是回调完成的
+</script>
+<script>
+    var isOpenPc = 1;
+    var isOpenMobile = 1;
+    var isOpenPad = 0;
+    var oriWidth = 1500;
+    var isFullpage = false;
+    //是否手机端判断
+    var ua = navigator.userAgent;
+    var ipad = ua.match(/(iPad).*OS\s([\d_]+)/),
+        isIphone =!ipad && ua.match(/(iPhone\sOS)\s([\d_]+)/),
+        isAndroid = ua.match(/(Android)\s+([\d.]+)/),
+        isMobilePhone = isIphone || isAndroid;
+    //屏幕尺寸兼容
+    $(function(){
+        if ($(".fullpage").length > 0) isFullpage = true;
+        bodyScale();
+        bodyZoom();
+    });
+    //尺寸变化时，改变大小
+    $(window).resize(function(){
+        bodyZoom();
+    });
+    function bodyZoom(){
+        if (isMobilePhone && $(window).width() < 640) return; //手机不用这个缩放
+        if ($(window).width() > oriWidth) {
+            if (isFullpage) {
+                $(".fp-tableCell").css("zoom", 1 * screenZoom);
+                $("body > .view").css("zoom", 1 * screenZoom);
+            }
+            if ($("body").css("zoom")!=1) $("body").css("zoom", 1 * screenZoom);
+            return;
+        }
+        if (isFullpage) {
+            var zoom = $(window).width() / oriWidth;
+            if ($(window).width() < 680) zoom = 1;
+            $(".fp-tableCell").css("zoom", zoom * screenZoom);
+            $("body > .view").css("zoom", zoom * screenZoom);
+            return;
+        }
+        if ($(window).width() < 640 && isOpenMobile) {
+            $("body").css("zoom", $(window).width() / 375 * screenZoom);
+        } else {
+            $("body").css("zoom", $(window).width() / oriWidth * screenZoom);
+        }
+    }
+    function bodyScale(){
+        var windowWidth = window.screen.width; //$(window).width();
+        //只开电脑
+        if (!isOpenMobile && isMobilePhone) {
+            $("#headScreen").remove();
+            var scale = windowWidth / oriWidth;
+            $("head").append("<meta id='headScreen' content='width="+oriWidth+", initial-scale="+scale+", maximum-scale="+scale+", user-scalable=yes' name='viewport' />");
+        //只开手机
+        } else if (!isOpenPc && isMobilePhone) {
+            var scale = windowWidth / 375;
+            $("#headScreen").remove();
+            $("head").append("<meta id='headScreen' content='width=375, initial-scale="+scale+", maximum-scale="+scale+", user-scalable=yes' name='viewport' />");
+        //都有
+        } else {
+            if(windowWidth < 680){
+                var scale = windowWidth / 375;
+                $("#headScreen").remove();
+                $("head").append("<meta id='headScreen' content='width=375, initial-scale="+scale+", maximum-scale="+scale+", user-scalable=no' name='viewport' />");
+            } else{
+                $("#headScreen").remove();
+                $("head").append("<meta id='headScreen' content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no' name='viewport' />");
+            }
+        }
+        setTimeout("scrollTo(0,0);", 300);
+    }
+</script>
+<script>
+String.prototype.replaceAll= function(s1,s2){
+    return this.replace(new RegExp(s1,"gm"),s2);
+}
+function getQueryVariable(variable)
+{
+    var query = window.location.search.substring(1);
+    var vars = query.split("&");
+    for (var i=0;i<vars.length;i++) {
+        var pair = vars[i].split("=");
+        if(pair[0] == variable){return pair[1];}
+    }
+    return(false);
+}
+var FIDUser = getQueryVariable('FIDUser');
+var param = "idweb=60515&langid=0&UPermission=all&FIDUser=" + FIDUser;
+document.getElementsByTagName('head')[0].appendChild(document. createElement('script')).src="https://s143js.nicebox.cn/exusers/login_html_v9_diy.php?" + param;
+// 字体大小限制不跟随系统
+$(document).ready(function(){
+    if (typeof WeixinJSBridge == "object" && typeof WeixinJSBridge.invoke == "function") {
+        handleFontSize();
+    } else {
+        document.addEventListener("WeixinJSBridgeReady", handleFontSize, false);
+    }
+    function handleFontSize() {
+        // 设置网页字体为默认大小
+        WeixinJSBridge.invoke('setFontSizeCallback', { 'fontSize' : 0 });
+        // 重写设置网页字体大小的事件
+        WeixinJSBridge.on('menu:setfont', function() {
+            WeixinJSBridge.invoke('setFontSizeCallback', { 'fontSize' : 0 });
+        });
+    }
+})
+const screenZoom = 1;
+//制作屏幕缩放导致错乱的，不过还有问题，暂时屏蔽5个文件	20230625
+// const screenZoom = 100 / Number(detectZoom());
+// document.body.style.zoom = screenZoom;
+// function detectZoom(){	//获取屏幕放大比例
+// 	//是否手机端判断
+// 	var ua = navigator.userAgent;
+// 	var ipad = ua.match(/(iPad).*OS\s([\d_]+)/),
+// 	    isIphone =!ipad && ua.match(/(iPhone\sOS)\s([\d_]+)/),
+// 	    isAndroid = ua.match(/(Android)\s+([\d.]+)/),
+// 	    isMobile = isIphone || isAndroid;
+// 	if(ipad || isMobile){ return 100; }		//如果是ipad或手机真机/模拟机，不用调整
+// 	let ratio = 0;
+// 	if (window.devicePixelRatio !== undefined) {
+// 		ratio = window.devicePixelRatio;
+// 		console.log('ratio::'+ratio);
+// 	}
+// 	if (ratio) {
+// 		ratio = Math.round(ratio * 100);
+// 	}
+// 	return ratio;	//返回电脑系统的放大比例
+// }
+$(window).on('load',function(){
+    if (!(/msie [6|7|8|9]/i.test(navigator.userAgent))){
+        setTimeout(function(){
+            new WOW().init()
+        },150)
+    };
+});
+var DIY_WEBSITE_ID = "60515";
+var DIY_JS_SERVER = "s143js.nicebox.cn";
+var DIY_SCHEME = "https:";
+</script>
+            <script src="https://s143js.nicebox.cn/exusers/login_html_v9_diy.php?idweb=60515&langid=0&UPermission=all"></script>
+    
+<style id="mirror-fix">html,body{overflow-x:hidden;}</style>
+<script>
+function notifyHeight(){
+  try{
+    var h=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);
+    parent.postMessage({type:'lokada-mirror-height',height:h},'*');
+  }catch(e){}
+}
+window.addEventListener('load',function(){notifyHeight();setTimeout(notifyHeight,800);setTimeout(notifyHeight,2000);});
+window.addEventListener('resize',notifyHeight);
+</script>
+
+<style id="mirror-hide-native-nav">
+  /* Shared SiteNav is outside the iframe — hide nicebox header/nav */
+  #comm_layout_header {
+    display: none !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    visibility: hidden !important;
+  }
+  #dh_style_28_1755834645651,
+  #image_logo_1750748683805,
+  #button_style_01_1757662697565,
+  #lang_style_1_1757930412170,
+  #lang_style_1_1772764444844 {
+    display: none !important;
+  }
+</style>
+</head>
+<body>
+<!--这里专门处理百度分享文章显示缩略图不正确的问题，因为百度分享读取的是第一张图片，缩略图尽量在400x400,但是至好宽高都要大于400，前提是具有微信分享功能，图片地址通过jq传入 $(".baiduImg").attr("src",shareImg);-->
+<div class="baiduImgSet" style="display: none;">
+    <img src=""  alt="1751361968614"  class="baiduImg" >
+</div>
+<script type="text/javascript">var Default_isFT = 0;</script>
+            <div id="comm_layout_header" class="layout   scrollView" >
+                                <div class="view_contents ">
+                                <div id="image_logo_1750748683805" class="view logo image  " >
+                                <div names="image" class="view_contents " >
+                    <div class="logoStyle modSet">
+<a href='/' target="_top"><img src="https://lokada.xyz/img/logo.png?1772775867"  class="imgSet"  title="" alt="logo" style="width:100%; height:auto"/></a>
+</div>                </div>
+            </div>
+                        <div id="dh_style_28_1755834645651" class="view style_28 dh  lockHeightView " >
+                                <div names="dh" class="view_contents " >
+<div id="menu" class="menu menuStyle_28">
+	<div class="menuLayout">
+		<ul class="miniMenu columnSet showmobile">
+			<li class="leftBox">
+				<div class="nav"></div>
+				<div class="sidebar icoMenuSet"><i class="fa fa-navicon" onclick="setDhListen('style_01',this)"></i></div>
+				<div class="menuScroll">
+					<ul class="menuUlCopy">
+							<li class="rflex" pageid="922185" showmobile=""><a class="mainMenuSet" href="/" target="_top">
+								首页</a>
+							</li>
+							<li class="rflex" pageid="977741" showmobile=""><a class="mainMenuSet" href="/services" target="_top">
+								产品开发服务</a>
+							</li>
+							<li class="rflex" pageid="939851" showmobile=""><a class="mainMenuSet" href="/workwear" target="_top">
+								工服定制</a>
+							</li>
+							<li id="hot" class="rflex" pageid="922187" showmobile=""><a class="mainMenuSet" href="/about" target="_top">
+								关于我们</a>
+							</li>
+							<li class="rflex" pageid="1104013" showmobile=""><a class="mainMenuSet" href="https://mpf520.icu/">
+								智能设计</a>
+							</li>
+					</ul>
+				</div>
+			</li>
+		</ul>
+		<div class="menuUl_box columnSet dhAreaSet showpc">
+			<ul class="menuUl dflex maxWidth ">
+					<li class="rflex isLi" pageid="922185" showpc="">
+							<a class="mainMenuSet Nosub" href="/" target="_top">
+								首页
+							</a>
+					</li>
+					<li class="rflex isLi" pageid="977741" showpc="">
+							<a class="mainMenuSet Nosub" href="/services" target="_top">
+								产品开发服务
+							</a>
+					</li>
+					<li class="rflex isLi" pageid="939851" showpc="">
+							<a class="mainMenuSet Nosub" href="/workwear" target="_top">
+								工服定制
+							</a>
+					</li>
+					<li id="hot" class="rflex isLi" pageid="922187" showpc="">
+							<a class="mainMenuSet Nosub" href="/about" target="_top">
+								关于我们
+							</a>
+					</li>
+					<li class="rflex isLi" pageid="1104013" showpc="">
+							<a class="mainMenuSet Nosub" href="https://mpf520.icu/">
+								智能设计
+							</a>
+					</li>
+			</ul>
+		</div>
+	</div>
+</div>
+<!-- 导航栏目有下级时禁止跳转 -->
+<!-- 二级菜单宽度自适应 -->
+<!-- 二级菜单图片宽度 -->
+                </div>
+            </div>
+                        <div id="button_style_01_1757662697565" class="view style_01 button  lockHeightView " >
+                                <div names="button" class="view_contents " >
+                    <button type="button" class="button_default01  btnaSet" onclick="location.href='https://mpf520.icu/'">免费试用</button>
+                </div>
+            </div>
+                            </div>
+            </div>
+                        <div id="layout_1750822106418" class="layout   scrollView" >
+                                <div class="view_contents ">
+                                <div id="text_style_01_1750822362097" class="view style_01 text  wow opacityHide a2 fadeInDown lockHeightView "  data-wow-duration='0.5s' data-wow-delay='0.25s' data-wow-offset='0' data-wow-iteration='1'>
+                                <div names="text" class="view_contents " >
+<script class="editor-view-extend">
+    </script>自 2018 年以来，为时尚技术创新赋能                </div>
+            </div>
+                        <div id="text_style_01_1750822874801" class="view style_01 text  lockHeightView " >
+                                <div names="text" class="view_contents " >
+<script class="editor-view-extend">
+    </script>LOKADA的成立旨在颠覆传统时尚行业，将创意和技术融合在一起，创造一个更可持续、更具包容性的未来。我们的愿景仍然是通过数字创新彻底改变时尚，减少浪费并赋予全球创作者权力。<div><br></div><div>我们扎根于 3D 时尚，我们与世界上各大品牌一起设计和销售用于游戏、时装秀和互动体验的纯数字时装。现在，通过我们增强的 AI 设计工具，将这些专业知识和经验提升到一个新的水平。我们拥抱这种存在和未来，相信时尚的演变更具可扩展性、可持续性和创造性。
+我们的智能工具可以实现这一点。</div>                </div>
+            </div>
+                        <div id="lang_style_1_1772764444844" class="view style_1 lang  lockHeightView " >
+                                <div names="lang" class="view_contents " >
+                    <div class="lang-list lang-list01 bgareaSet">
+    <!-- 语言列表 -->
+        <a class="lang-item textSet" href="https://lokada.xyz/index.html?chlang=cn&langid=0">简体中文</a>
+        <span class="fixmainSet">|</span>
+        <a class="lang-item textSet" href="https://lokada.xyz/956983-956983.html?chlang=&langid=2">English</a>
+    <!-- 额外的html -->
+    </span><span id="currentlang" style="display:none"></span>
+    <!-- 简体转繁体 -->
+	    <script type="text/javascript" src="https://lokada.xyz/res/lang/style_1/transform.js?201603091"></script>
+</div>                </div>
+            </div>
+                            </div>
+            </div>
+                        <div id="layout_1750750379225" class="layout   scrollView" >
+                                <div class="view_contents ">
+                                <div id="text_style_01_1750750471297" class="view style_01 text  lockHeightView " >
+                                <div names="text" class="view_contents " >
+<script class="editor-view-extend">
+    </script>我们致力于为时尚创作者提供尖端工具，以塑造更具创意、创新和可持续的未来。                </div>
+            </div>
+                        <div id="text_style_01_1750828885493" class="view style_01 text  lockHeightView " >
+                                <div names="text" class="view_contents " >
+<script class="editor-view-extend">
+    </script>来自创作者，为创作者服务                </div>
+            </div>
+                        <div id="image_style_01_1750829095843" class="view style_01 image  " >
+                                <div names="image" class="view_contents " >
+<script class="editor-view-extend">
+    </script><div class="imgStyle CompatibleImg picSet" >
+			<img class="link-type- " src="https://cdn.yun.sooce.cn/6/60515/jpg/1753410742797e0a92e544bacbd3e50ee075667361da5.jpg?version=1753410744" title="" alt="描述" id="imageModeShow" style="border-radius: inherit;"/>
+</div>
+<!-- 新加的js  -->
+                </div>
+            </div>
+                            </div>
+            </div>
+                        <div id="layout_1750829660510" class="layout   scrollView" >
+                                <div class="view_contents ">
+                                <div id="text_style_01_1750829721048" class="view style_01 text  lockHeightView " >
+                                <div names="text" class="view_contents " >
+<script class="editor-view-extend">
+    </script>深受品牌和设计师信赖，还有更多。。。                </div>
+            </div>
+                        <div id="image_style_01_1750829753801" class="view style_01 image  " >
+                                <div names="image" class="view_contents " >
+<script class="editor-view-extend">
+    </script><div class="imgStyle CompatibleImg picSet" >
+			<img class="link-type- no-lazy" src="https://cdn.yun.sooce.cn/6/60515/png/1751361958556b88bc2a6004d24e0.png" title="" alt="描述" id="imageModeShow" style="border-radius: inherit;"/>
+</div>
+<!-- 新加的js  -->
+                </div>
+            </div>
+                            </div>
+            </div>
+                        <div id="comm_layout_footer" class="layout   scrollView" >
+                                <div class="view_contents ">
+                                <div id="text_style_01_1750818723894" class="view style_01 text  lockHeightView " >
+                                <div names="text" class="view_contents " >
+<script class="editor-view-extend">
+    </script>Copyright © 2025 LOKADA. All Rights Reserved.                </div>
+            </div>
+                        <div id="image_style_01_1751253728078" class="view style_01 image  " >
+                                <div names="image" class="view_contents " >
+<script class="editor-view-extend">
+    </script><div class="imgStyle CompatibleImg picSet" >
+			<img class="link-type- " src="https://cdn.yun.sooce.cn/6/60515/png/1751361958556d7de8f57d5f7138b.png" title="" alt="描述" id="imageModeShow" style="border-radius: inherit;"/>
+</div>
+<!-- 新加的js  -->
+                </div>
+            </div>
+                        <div id="text_style_01_1750818752599" class="view style_01 text  lockHeightView " >
+                                <div names="text" class="view_contents " >
+<script class="editor-view-extend">
+    </script><a href="https://cdn.yun.sooce.cn/6/60515/pdf/1754018033455e6368f68ad818009e4ceb1d07900f5b8.pdf" target='_self' style='color:inherit' class='editor-view-extend link-type-3-'>法律声明</a>                </div>
+            </div>
+                        <div id="text_style_01_1750818791256" class="view style_01 text  lockHeightView " >
+                                <div names="text" class="view_contents " >
+<script class="editor-view-extend">
+    </script>隐私政策                </div>
+            </div>
+                        <div id="text_style_01_1750815364777" class="view style_01 text  lockHeightView " >
+                                <div names="text" class="view_contents " >
+<script class="editor-view-extend">
+    </script>联系我们                </div>
+            </div>
+                        <div id="text_style_01_1750815260297" class="view style_01 text  lockHeightView " >
+                                <div names="text" class="view_contents " >
+<script class="editor-view-extend">
+    </script>关于我们                </div>
+            </div>
+                        <div id="image_style_01_1750755383991" class="view style_01 image  rotate-2d mouseInteractive "  animateType='rotate-2d' animateFollowType='XY' animateFollowView='model' animateRotate='20' animateTranslate='36' animateScale='1.1' animateAxis='center' animateVague='' animateColor=''>
+                                <div names="image" class="view_contents " >
+<script class="editor-view-extend">
+    </script><div class="imgStyle CompatibleImg picSet" >
+		<a href='https://weibo.com/7832336416' target="_self" style="border-radius: inherit;">
+			<img class="link-type- no-lazy" src="https://cdn.yun.sooce.cn/6/60515/jpg/1772614777993fb050d6c9bcc97ed6836bb9ab9b3da7f.jpg?version=0" title="" alt="描述" id="imageModeShow" style="border-radius: inherit;"/>
+		</a>
+</div>
+<!-- 新加的js  -->
+                </div>
+            </div>
+                        <div id="image_style_01_1750756139758" class="view style_01 image  rotate-2d mouseInteractive "  animateType='rotate-2d' animateFollowType='XY' animateFollowView='model' animateRotate='20' animateTranslate='36' animateScale='1.1' animateAxis='center' animateVague='' animateColor=''>
+                                <div names="image" class="view_contents " >
+<script class="editor-view-extend">
+    </script><div class="imgStyle CompatibleImg picSet" >
+		<a href='https://www.xiaohongshu.com/user/profile/634d555d000000001802ccae?xsec_token=AB5pEnc4mI0cBbwv_lwmCmQwpaaCOj4Sw35bdV-kZkaHE=&xsec_source=pc_search' target="_self" style="border-radius: inherit;">
+			<img class="link-type- no-lazy" src="https://cdn.yun.sooce.cn/6/60515/jpg/1772614808934ae26bb04cc2d9a2f20563f5899291982.jpg?version=0" title="" alt="描述" id="imageModeShow" style="border-radius: inherit;"/>
+		</a>
+</div>
+<!-- 新加的js  -->
+                </div>
+            </div>
+                        <div id="image_style_01_1750757141160" class="view style_01 image  rotate-2d mouseInteractive "  animateType='rotate-2d' animateFollowType='XY' animateFollowView='model' animateRotate='20' animateTranslate='36' animateScale='1.1' animateAxis='center' animateVague='' animateColor=''>
+                                <div names="image" class="view_contents " >
+<script class="editor-view-extend">
+    </script><div class="imgStyle CompatibleImg picSet" >
+			<img class="link-type- no-lazy" src="https://cdn.yun.sooce.cn/6/60515/jpg/177261483645420f8a100f9ae126a9a5368b2d047739b.jpg?version=0" title="" alt="描述" id="imageModeShow" style="border-radius: inherit;"/>
+</div>
+<!-- 新加的js  -->
+                </div>
+            </div>
+                        <div id="image_style_01_1750757756679" class="view style_01 image  rotate-2d mouseInteractive "  animateType='rotate-2d' animateFollowType='XY' animateFollowView='model' animateRotate='20' animateTranslate='36' animateScale='1.1' animateAxis='center' animateVague='' animateColor=''>
+                                <div names="image" class="view_contents " >
+<script class="editor-view-extend">
+    </script><div class="imgStyle CompatibleImg picSet" >
+		<a href='https://v.douyin.com/f-D95UusS44/ 1@1.com' target="_self" style="border-radius: inherit;">
+			<img class="link-type- no-lazy" src="https://cdn.yun.sooce.cn/6/60515/jpg/1772614852921277a984f92b56b82a2bbfe2043b19abc.jpg?version=0" title="" alt="描述" id="imageModeShow" style="border-radius: inherit;"/>
+		</a>
+</div>
+<!-- 新加的js  -->
+                </div>
+            </div>
+                        <div id="text_style_01_1750754816907" class="view style_01 text  lockHeightView " >
+                                <div names="text" class="view_contents " >
+<script class="editor-view-extend">
+    </script>LOKADA 通过 AI 驱动的营销工具为服装数字化提供支持，使客户能够制作引人入胜的视觉效果，并优化在线展示及销售流程。                </div>
+            </div>
+                        <div id="image_style_01_1750819496590" class="view style_01 image  " >
+                                <div names="image" class="view_contents " >
+<script class="editor-view-extend">
+    </script><div class="imgStyle CompatibleImg picSet" >
+			<img class="link-type- no-lazy" src="https://cdn.yun.sooce.cn/6/60515/png/17513619585557b9a3efdbe619d21.png" title="" alt="描述" id="imageModeShow" style="border-radius: inherit;"/>
+</div>
+<!-- 新加的js  -->
+                </div>
+            </div>
+                            </div>
+            </div>
+            <script type="text/javascript" src="https://lokada.xyz/js/0922187_model.js?1772775867" charset="utf-8"></script>
+<script>
+	$(function(){
+		sendBatch(batchArr);
+	});
+</script>
+<script type="text/javascript" src="https://lokada.xyz/js/comm_user.js?1772775867" charset="utf-8"></script>
+<script type="text/javascript" src="https://s143js.nicebox.cn/webapp/UserPanel/share/js.js?2" charset="utf-8"></script>
+<script>var _paq = _paq || [];_paq.push(["trackPageView"]);_paq.push(["enableLinkTracking"]);window.onload = function(){var u=(("https:" == document.location.protocol) ? "https" : "http") + "://tj.nicebox.cn//";_paq.push(["setTrackerUrl", u+"piwik.php"]);_paq.push(["setSiteId", 33589]);var d=document, g=d.createElement("script"), s=d.getElementsByTagName("script")[0]; g.type="text/javascript";g.defer=true; g.async=true; g.src=u+"website.js"; s.parentNode.insertBefore(g,s);}</script>    <script type="text/javascript" src="https://lokada.xyz/js/comm/transform.js?201603091"></script>
+
+<style id="mirror-home-fix">
+  /* keep */
+</style>
+<script>
+(function () {
+  function retargetHome() {
+    var nodes = document.querySelectorAll('a[href]');
+    for (var i = 0; i < nodes.length; i++) {
+      var a = nodes[i];
+      var href = a.getAttribute('href') || '';
+      // 首页 / logo -> 本站开屏首页（顶层）
+      if (
+        href === '/' ||
+        href === 'index.html' ||
+        href.indexOf('lokada.xyz/index.html') !== -1 ||
+        /^https?:\/\/lokada\.xyz\/?$/.test(href) ||
+        /^https?:\/\/lokada\.xyz\/index\.html/.test(href)
+      ) {
+        // keep queryless home only for primary nav/logo, not lang switcher with chlang
+        if (href.indexOf('chlang=') !== -1) continue;
+        a.setAttribute('href', '/');
+        a.setAttribute('target', '_top');
+        a.removeAttribute('onclick');
+      }
+      if (href === '/services' || href === '/workwear' || href === '/about') {
+        a.setAttribute('target', '_top');
+      }
+    }
+    // logo image parent
+    var logos = document.querySelectorAll('a img.imgSet, #image_logo_1750748683805 a, a.imgSet');
+    // also anchors wrapping logo
+    document.querySelectorAll('#image_logo_1750748683805 a, a[title="logo"], a > img.imgSet').forEach(function (el) {
+      var a = el.tagName === 'A' ? el : el.closest('a');
+      if (!a) return;
+      a.setAttribute('href', '/');
+      a.setAttribute('target', '_top');
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', retargetHome);
+  } else {
+    retargetHome();
+  }
+  window.addEventListener('load', retargetHome);
+})();
+</script>
+
+</body>
+<script>
+            if (window.location.href.indexOf('turnModel') != -1) {
+            let resStr = window.location.href.split('turnModel=')[1];
+            let modelId = resStr.split('&')[0];
+            scrollToElement(modelId);
+        }
+        function scrollToElement(modelId,type) {
+        type = type || 'scrollIntoView'; // 默认使用 scrollIntoView
+        var element = document.getElementById(modelId);
+        var elementPos = element.getBoundingClientRect().top + window.scrollY - document.documentElement.clientTop;
+        var startY = window.scrollY || document.documentElement.scrollTop;
+        // 检查浏览器是否支持 smooth 滚动
+        var supportsSmoothScroll = 'scrollBehavior' in document.documentElement.style && document.documentElement.style.scrollBehavior !== 'auto';
+        if (supportsSmoothScroll && type== 'scrollIntoView' && !is360Browser() && false) {
+            // 使用 scrollIntoView 进行平滑滚动  (360浏览器不支持)
+            // ↓↓↓↓↓↓↓↓↓  临时屏蔽  因为scrollIntoView貌似在某些电脑系统下判断进入了，但是滚动的位置不对，所以暂时屏蔽 20250822 ↓↓↓↓↓↓↓↓↓
+            // element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // setTimeout(() => {
+            //     let trueY = window.scrollY || document.documentElement.scrollTop;
+            //     if(startY == trueY){
+            //         scrollToElement(modelId,'animate'); // 如果没有滚动成功，使用动画函数进行滚动
+            //     }else{
+            //         element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            //     }
+            // }, 100);
+            // ↑↑↑↑↑↑↑↑↑  临时屏蔽  因为scrollIntoView貌似在某些电脑系统下判断进入了，但是滚动的位置不对，所以暂时屏蔽 20250822 ↑↑↑↑↑↑↑↑
+        } else {
+            // 使用动画函数进行基本滚动
+            function easeInOutQuad(t) { return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t; }
+            function scroll() {
+                var currentTime = new Date().getTime();
+                var timeElapsed = currentTime - startTime;
+                var run = easeInOutQuad(timeElapsed / duration);
+                window.scrollTo(0, startY + (elementPos - startY) * run);
+                if (timeElapsed < duration) requestAnimationFrame(scroll);
+            }
+            var startTime = new Date().getTime();
+            var duration = 600; // 动画持续时间（毫秒）
+            requestAnimationFrame(scroll);
+        }
+    }
+    function is360Browser() {
+        const userAgent = navigator.userAgent.toLowerCase();
+        return userAgent.includes('360se') || userAgent.includes('360ee');
+    }
+</script>
+<script type="text/javascript" src="https://lokada.xyz/js/comm/mouseInteractive.js?250609a"></script>
+</html>
