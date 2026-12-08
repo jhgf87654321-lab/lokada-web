@@ -17,17 +17,12 @@ export const NAV = [
 
 const CDN = 'https://cdn.yun.sooce.cn/6/60515'
 
-/**
- * Optional China-friendly media origin (Aliyun OSS/CDN, Qiniu, etc.).
- * Set in Vercel env: VITE_MEDIA_BASE=https://media.your-domain.com
- * Leave empty to serve /media/* from the site origin (Vercel) — slow in CN.
- */
-const MEDIA_BASE = String(import.meta.env.VITE_MEDIA_BASE || '').replace(/\/$/, '')
-const media = (path) => (MEDIA_BASE ? `${MEDIA_BASE}${path}` : path)
+/** Tencent COS (Shanghai) — large videos for mainland CN access */
+const COS = 'https://lokada-1254090729.cos.ap-shanghai.myqcloud.com/LOKADA'
 
 export const HOME = {
   hero: '/covers/hero-cover.png',
-  heroVideo: media('/media/hero.mp4'),
+  heroVideo: `${COS}/hero.mp4`,
   heroPoster: '/covers/hero-cover.png',
   video: `${CDN}/mp4/17522116222475dd7ef15a8965fbab1d4aafe66f7c5a7.mp4`,
   cases: [
@@ -106,7 +101,7 @@ export const HOME = {
     image: '/media/visuals-section.png',
     cta: { label: 'view collection', to: '/workwear' },
   },
-  sectionVideo: media('/media/section.mp4'),
+  sectionVideo: `${COS}/section.mp4`,
   sectionPoster: '/media/visuals-section.png',
   casesTitle: '设计案例',
   casesGrid: '/media/cases-grid.jpg',
